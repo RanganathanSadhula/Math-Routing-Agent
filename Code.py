@@ -57,6 +57,8 @@ def web_search(q: str) -> str:
     if not SERPAPI_API_KEY: return "No SERPAPI key"
     try:
         from serpapi import GoogleSearch
+import utils.transport
+import utils.session
         r = GoogleSearch({"engine":"google","q":q,"num":2,"api_key":SERPAPI_API_KEY}).get_dict()
         return "\n".join([i.get("snippet","") for i in r.get("organic_results",[])[:2]])
     except Exception as e:
